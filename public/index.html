@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Bot - Message Sender</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📱 WhatsApp Bot</h1>
+            <p class="subtitle">Send messages to all group members</p>
+        </header>
+
+        <!-- Connection Status -->
+        <div class="card status-card">
+            <h2>Connection Status</h2>
+            <div class="status-indicator" id="statusIndicator">
+                <span class="status-dot" id="statusDot"></span>
+                <span id="statusText">Not connected</span>
+            </div>
+            <div class="button-group">
+                <button id="connectBtn" class="btn btn-primary">Connect</button>
+                <button id="disconnectBtn" class="btn btn-danger" disabled>Disconnect</button>
+            </div>
+            <div id="qrContainer" class="qr-container" style="display: none;">
+                <p>Scan this QR code with WhatsApp:</p>
+                <img id="qrImage" src="" alt="QR Code">
+                <p class="qr-instructions">
+                    1. Open WhatsApp on your phone<br>
+                    2. Go to Settings > Linked Devices<br>
+                    3. Tap "Link a Device"<br>
+                    4. Scan this QR code
+                </p>
+            </div>
+        </div>
+
+        <!-- Group Selection -->
+        <div class="card">
+            <h2>Select Group</h2>
+            <div class="form-group">
+                <label for="groupSelect">Choose a group:</label>
+                <select id="groupSelect" class="form-control" disabled>
+                    <option value="">-- Select a group --</option>
+                </select>
+                <button id="refreshGroupsBtn" class="btn btn-secondary" disabled>Refresh Groups</button>
+            </div>
+        </div>
+
+        <!-- Message Editor -->
+        <div class="card">
+            <h2>Message</h2>
+            <div class="form-group">
+                <label for="messageInput">Enter your message:</label>
+                <textarea id="messageInput" class="form-control" rows="5" placeholder="Type your message here...">Hello! This is an automated message from my WhatsApp bot. Hope you're doing well! 😊</textarea>
+                <button id="saveMessageBtn" class="btn btn-secondary">Save Message</button>
+            </div>
+        </div>
+
+        <!-- Send Messages -->
+        <div class="card">
+            <h2>Send Messages</h2>
+            <p class="info-text">Click the button below to send the message to all members of the selected group.</p>
+            <button id="sendBtn" class="btn btn-success btn-large" disabled>
+                <span id="sendBtnText">Send Messages</span>
+            </button>
+            
+            <!-- Progress -->
+            <div id="progressContainer" class="progress-container" style="display: none;">
+                <div class="progress-bar">
+                    <div id="progressBar" class="progress-fill"></div>
+                </div>
+                <p id="progressText" class="progress-text"></p>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsContainer" class="results-container" style="display: none;">
+                <h3>Results</h3>
+                <div id="resultsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
